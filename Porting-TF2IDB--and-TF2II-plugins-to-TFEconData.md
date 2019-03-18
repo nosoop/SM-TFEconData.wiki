@@ -1,9 +1,11 @@
-These are the closest available equivalents.  The following terminology is used:
+This entry is up-to-date as of ***version 0.5.1*** of the plugin.  Newer versions may have added natives that I forgot to add here.
 
-* "maps directly" indicates the function name can be replaced and everything should work as expected provided there are no conditions that need to be met (listed in the same bullet point)
+These are the closest available equivalents for both TF2II and TF2IDB.  The following terminology is used:
+
+* "maps directly" indicates the function name can be replaced and everything should work as expected provided there are no additional conditions that need to be met (listed in the same bullet point)
 * "can be done" indicates that a similar native exists, so you should be able to get the same functionality with some rewriting
 * "has no equivalent" indicates that TF2 Econ Data isn't capable of that functionality (yet!)
-* "requires memory access" indicates that TF2 Econ Data doesn't have a specific native for that functionality (yet!), but you can read the information with `LoadFromAddress()` and `TF2Econ_GetItemDefinitionAddress()` if you really need the information right now
+* "requires memory access" indicates that TF2 Econ Data doesn't have a specific native for that functionality (yet?), but you can read the information with `LoadFromAddress()` and `TF2Econ_GetItemDefinitionAddress()` if you really need the information right now
 
 ## TF2ItemsInfo to TFEconData
 
