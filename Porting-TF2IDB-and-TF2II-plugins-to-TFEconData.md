@@ -22,11 +22,11 @@ These are the closest available equivalents for both TF2II and TF2IDB.  The foll
 * `TF2II_GetItemMinLevel()` and `TF2II_GetItemMaxLevel()` can be done by passing in integer variables by-ref to `TF2Econ_GetItemLevelRange()`
 * `TF2II_GetItemQuality()` has no equivalent
 * `TF2II_GetItemQualityName()` has no equivalent
-* `TF2II_GetItemNumAttributes()` has no equivalent
+* `TF2II_GetItemNumAttributes()` has no equivalent, but it can be done with [TF2Attributes][] via `TF2Attrib_GetStaticAttribs()`
 * `TF2II_GetItemAttributeName()` has no equivalent
-* `TF2II_GetItemAttributeID()` has no equivalent
-* `TF2II_GetItemAttributeValue()` has no equivalent, but if you have the attribute name you can use `TF2Econ_GetItemDefinitionString(defindex, "static_attrs/${attr}", ...)` to get the value
-* `TF2II_GetItemAttributes()` has no equivalent
+* `TF2II_GetItemAttributeID()` has no equivalent, but it can be done with [TF2Attributes][] via `TF2Attrib_GetStaticAttribs()`
+* `TF2II_GetItemAttributeValue()` has no equivalent, but if you have the attribute name you can use `TF2Econ_GetItemDefinitionString(defindex, "static_attrs/${attr}", ...)` to get the value; otherwise, it can be done with [TF2Attributes][] via `TF2Attrib_GetStaticAttribs()`
+* `TF2II_GetItemAttributes()` has no equivalent, but it can be done with [TF2Attributes][] via `TF2Attrib_GetStaticAttribs()`
 * `TF2II_GetToolType()` can be done with `TF2Econ_GetItemDefinitionString(defindex, "tool/type", ...)`
 * `TF2II_ItemHolidayRestriction()` can be done with `TF2Econ_GetItemDefinitionString(defindex, "holiday_restriction", ...)` and checking the string for your holiday
 * `TF2II_GetItemEquipRegions()` has no equivalent
@@ -79,7 +79,7 @@ These are the closest available equivalents for both TF2II and TF2IDB.  The foll
 * `TF2IDB_DoRegionsConflict()` has no equivalent
 * `TF2IDB_ListParticles()` has no equivalent
 * `TF2IDB_FindItemCustom()` can be done with `TF2Econ_GetItemList()` for items; instead of writing an SQL query you pass in a filter function and use the other available natives to restrict your selection
-* `TF2IDB_ItemHasAttribute()` has no equivalent, but if you have the attribute name you can use `TF2Econ_GetItemDefinitionString(defindex, "static_attrs/${attr}", ...)` to see if the attribute exists
+* `TF2IDB_ItemHasAttribute()` has no equivalent, but if you have the attribute name you can use `TF2Econ_GetItemDefinitionString(defindex, "static_attrs/${attr}", ...)` to see if the attribute exists, or it can be done with [TF2Attributes][] via `TF2Attrib_GetStaticAttribs()`
 * `TF2IDB_UsedByClasses()` can be done by iterating over `TFClassType` and checking the result of `TF2Econ_GetItemSlot()`
 * `TF2IDB_IsValidAttributeID()` has no equivalent
 * `TF2IDB_GetAttributeName()` has no equivalent
@@ -94,3 +94,5 @@ These are the closest available equivalents for both TF2II and TF2IDB.  The foll
 * `TF2IDB_GetQualityName()` has no equivalent
 * `TF2IDB_GetQualityByName()` has no equivalent
 * `TF2IDB_CustomQuery()` has no equivalent
+
+[TF2Attributes]: https://github.com/FlaminSarge/tf2attributes
