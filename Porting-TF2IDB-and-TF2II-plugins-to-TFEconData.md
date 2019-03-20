@@ -1,4 +1,4 @@
-This entry is up-to-date as of ***version 0.5.1*** of the plugin.  Newer versions may have added natives that I forgot to add here.
+This entry is up-to-date as of ***version 0.6.0*** of the plugin.  Newer versions may have added natives that I forgot to add here.
 
 These are the closest available equivalents for both TF2II and TF2IDB.  The following terminology is used:
 
@@ -10,7 +10,7 @@ These are the closest available equivalents for both TF2II and TF2IDB.  The foll
 ## TF2ItemsInfo to TFEconData
 
 * `TF2II_IsItemSchemaPrecached()` maps directly to `true`
-* `TF2II_IsValidItemID()` maps directly to `TF2Econ_IsValidDefinitionIndex()`
+* `TF2II_IsValidItemID()` maps directly to `TF2Econ_IsValidItemDefinition()`
 * `TF2II_GetItemName()` maps directly to `TF2Econ_GetItemName()`
 * `TF2II_ItemHasProperty()` can be done with calls to `TF2Econ_GetItemDefinitionString()`
 * `TF2II_GetItemClass()` maps directly to `TF2Econ_GetItemClassName()`
@@ -66,7 +66,7 @@ These are the closest available equivalents for both TF2II and TF2IDB.  The foll
 
 ## TF2IDB to TFEconData
 
-* `TF2IDB_IsValidItemID()` maps directly to `TF2Econ_IsValidDefinitionIndex()`
+* `TF2IDB_IsValidItemID()` maps directly to `TF2Econ_IsValidItemDefinition()`
 * `TF2IDB_GetItemName()` maps directly to `TF2Econ_GetItemName()`
 * `TF2IDB_GetItemClass()` maps directly to `TF2Econ_GetItemClassName()`
 * `TF2IDB_GetItemSlotName()` has no equivalent
