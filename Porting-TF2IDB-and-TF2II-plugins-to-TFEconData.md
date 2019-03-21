@@ -1,4 +1,4 @@
-This entry is up-to-date as of ***version 0.6.0*** of the plugin.  Newer versions may have added natives that I forgot to add here.
+This entry is up-to-date as of ***version 0.7.1*** of the plugin.  Newer versions may have added natives that I forgot to add here.
 
 These are the closest available equivalents for both TF2II and TF2IDB.  The following terminology is used:
 
@@ -14,13 +14,15 @@ These are the closest available equivalents for both TF2II and TF2IDB.  The foll
 * `TF2II_GetItemName()` maps directly to `TF2Econ_GetItemName()`
 * `TF2II_ItemHasProperty()` can be done with calls to `TF2Econ_GetItemDefinitionString()`
 * `TF2II_GetItemClass()` maps directly to `TF2Econ_GetItemClassName()`
-* `TF2II_GetItemSlot()` maps directly to `TF2Econ_GetItemSlot()`, with the restrictions that the player class must be specified (I don't believe `TFClass_Unknown` returns the default class), and `-1` is the return value for invalid class / slot combinations
-* `TF2II_GetItemSlotName()` can be done with `TF2Econ_GetItemDefinitionString(int defindex, "item_slot", ...)` (I think)
+* `TF2II_GetItemSlot()` maps partially to `TF2Econ_GetItemSlot()`, with the following restrictions:
+    * The player class must be specified, and `-1` is the return value for invalid class / slot combinations.
+    * [See notes about loadout slots.](#notes-about-loadout-slots)
+* `TF2II_GetItemSlotName()` can be done with `TF2Econ_GetItemDefinitionString(int defindex, "item_slot", ...)`, or calling `TF2Econ_TranslateLoadoutSlotIndexToName()` on the result of `TF2Econ_GetItemSlot()`
 * `TF2II_GetListedItemSlot()` has no equivalent (not sure what the difference is between this and `TF2II_GetItemSlot()`)
 * `TF2II_GetListedItemSlotName` has no equivalent
 * `TF2II_IsItemUsedByClass()` can be done by checking if `TF2Econ_GetItemSlot()` returns -1 for the given player class.
 * `TF2II_GetItemMinLevel()` and `TF2II_GetItemMaxLevel()` can be done by passing in integer variables by-ref to `TF2Econ_GetItemLevelRange()`
-* `TF2II_GetItemQuality()` has no equivalent
+* `TF2II_GetItemQuality()` requires memory access
 * `TF2II_GetItemQualityName()` has no equivalent
 * `TF2II_GetItemNumAttributes()` has no equivalent, but it can be done with [TF2Attributes][] via `TF2Attrib_GetStaticAttribs()`
 * `TF2II_GetItemAttributeName()` has no equivalent
@@ -55,22 +57,23 @@ These are the closest available equivalents for both TF2II and TF2IDB.  The foll
 * `TF2II_GetQualityName()` has no equivalent
 * `TF2II_GetAttributeIDByName()` has no equivalent
 * `TF2II_GetAttributeNameByID()` has no equivalent
-* `TF2II_FindItems()` can be done with `TF2Econ_GetItemList()`
+* `TF2II_FindItems()` can be done with `TF2Econ_GetItemList()` and a user-defined function to filter the results
 * `TF2II_ListAttachableEffects()` has no equivalent
 * `TF2II_ListEffects()` has no equivalent
 * `TF2II_ListAttachableEffects()` has no equivalent
 * `TF2II_GetItemLevelByID()` can be done by calling `GetRandomInt` after getting the level range with `TF2Econ_GetItemLevelRange()`
 * `TF2II_GetQualityColor()` has no equivalent
-* `TF2II_GetSlotByName()` has no equivalent
-
+* `TF2II_GetSlotByName()` maps directly to `TF2Econ_TranslateLoadoutSlotNameToIndex()`, though you will need to [see notes about loadout slots](#notes-about-loadout-slots).
 
 ## TF2IDB to TFEconData
 
 * `TF2IDB_IsValidItemID()` maps directly to `TF2Econ_IsValidItemDefinition()`
 * `TF2IDB_GetItemName()` maps directly to `TF2Econ_GetItemName()`
 * `TF2IDB_GetItemClass()` maps directly to `TF2Econ_GetItemClassName()`
-* `TF2IDB_GetItemSlotName()` has no equivalent
-* `TF2IDB_GetItemSlot()` maps directly to `TF2Econ_GetItemSlot()`, with the restrictions that the player class must be specified (I don't believe `TFClass_Unknown` returns the default class), and `-1` is the return value for invalid class / slot combinations
+* `TF2IDB_GetItemSlotName()` can be done with `TF2Econ_GetItemDefinitionString(int defindex, "item_slot", ...)`, or calling `TF2Econ_TranslateLoadoutSlotIndexToName()` on the result of `TF2Econ_GetItemSlot()`
+* `TF2IDB_GetItemSlot()` maps directly to `TF2Econ_GetItemSlot()`, with the following restrictions.
+    * The player class must be specified, and `-1` is the return value for invalid class / slot combinations.
+    * [See notes about loadout slots.](#notes-about-loadout-slots)
 * `TF2IDB_GetItemQualityName()` has no equivalent
 * `TF2IDB_GetItemQuality()` requires memory access
 * `TF2IDB_GetItemLevels()` maps directly to `TF2Econ_GetItemLevelRange()`
@@ -93,6 +96,11 @@ These are the closest available equivalents for both TF2II and TF2IDB.  The foll
 * `TF2IDB_GetAttributeProperties()` has no equivalent
 * `TF2IDB_GetQualityName()` has no equivalent
 * `TF2IDB_GetQualityByName()` has no equivalent
-* `TF2IDB_CustomQuery()` has no equivalent
+* `TF2IDB_CustomQuery()` has no equivalent; determine your use case and use alternative natives.
+
+## Notes about loadout slots
+
+* The results of `TF2IDB_GetItemSlot()` and `TF2II_GetItemSlot()` are *not equivalent* to the result of `TF2Econ_GetItemSlot()`.  I think the former matches `GetPlayerWeaponSlot()`, while the latter uses the TF2-specific loadout indices.  You may need to [maintain your own internal mapping][get_slot_by_name] or use `TF2Econ_TranslateLoadoutSlotIndexToName()` and `TF2Econ_TranslateLoadoutSlotNameToIndex()` to convert.
 
 [TF2Attributes]: https://github.com/FlaminSarge/tf2attributes
+[get_slot_by_name]: https://github.com/chauffer/tf2itemsinfo/blob/5db9765ea8cb6c6c32276b08fdb2d8c13385b067/scripting/include/tf2itemsinfo.inc#L743-L770
