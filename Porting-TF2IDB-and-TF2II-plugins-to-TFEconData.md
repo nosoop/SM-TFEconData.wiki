@@ -100,7 +100,10 @@ These are the closest available equivalents for both TF2II and TF2IDB.  The foll
 
 ## Notes about loadout slots
 
-* The results of `TF2IDB_GetItemSlot()` and `TF2II_GetItemSlot()` are *not equivalent* to the result of `TF2Econ_GetItemSlot()`.  I think the former matches `GetPlayerWeaponSlot()`, while the latter uses the TF2-specific loadout indices.  You may need to [maintain your own internal mapping][get_slot_by_name] or use `TF2Econ_TranslateLoadoutSlotIndexToName()` and `TF2Econ_TranslateLoadoutSlotNameToIndex()` to convert.
+* The results of `TF2IDB_GetItemSlot()` and `TF2II_GetItemSlot()` are *not equivalent* to the result of `TF2Econ_GetItemSlot()`.  The former matches what the weapon shows up as in `GetPlayerWeaponSlot()` (which I will refer to as "weapon slots"), while the latter uses the TF2-specific slot indices (which are called "loadout slots" internally).  You'll have to do some additional work if you're working with weapon slots:
+    * Use `TF2_GetPlayerLoadoutSlot` from the [TF2 Wearables API][] instead of `GetPlayerWeaponSlot()`.
+    * Use `TF2Econ_TranslateLoadoutSlotIndexToName()` and `TF2Econ_TranslateLoadoutSlotNameToIndex()` and [maintain your own internal mapping][get_slot_by_name] of the slots.
 
 [TF2Attributes]: https://github.com/FlaminSarge/tf2attributes
+[TF2 Wearables API]: https://github.com/nosoop/sourcemod-tf2wearables
 [get_slot_by_name]: https://github.com/chauffer/tf2itemsinfo/blob/5db9765ea8cb6c6c32276b08fdb2d8c13385b067/scripting/include/tf2itemsinfo.inc#L743-L770
