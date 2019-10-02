@@ -58,9 +58,7 @@ These are the closest available equivalents for both TF2II and TF2IDB.  The foll
 * `TF2II_GetAttributeIDByName()` maps directly to `TF2Econ_TranslateAttributeNameToDefinitionIndex()`
 * `TF2II_GetAttributeNameByID()` maps directly to `TF2Econ_GetAttributeName()`
 * `TF2II_FindItems()` can be done with `TF2Econ_GetItemList()` and a user-defined function to filter the results
-* `TF2II_ListAttachableEffects()` has no equivalent
-* `TF2II_ListEffects()` has no equivalent
-* `TF2II_ListAttachableEffects()` has no equivalent
+* `TF2II_ListAttachableEffects()` and `TF2II_ListEffects()` can be done with `TF2Econ_GetParticleAttributeList()`.  Note that this only seems to exclude non-Unusual cosmetic effects and `other_particles`; no special handling for killstreak glows and weapon effects are available.
 * `TF2II_GetItemLevelByID()` can be done by calling `GetRandomInt` after getting the level range with `TF2Econ_GetItemLevelRange()`
 * `TF2II_GetQualityColor()` has no equivalent
 * `TF2II_GetSlotByName()` maps directly to `TF2Econ_TranslateLoadoutSlotNameToIndex()`, though you will need to [see notes about loadout slots](#notes-about-loadout-slots).
@@ -80,7 +78,7 @@ These are the closest available equivalents for both TF2II and TF2IDB.  The foll
 * `TF2IDB_GetItemAttributes()` can be done by translating the output of `TF2Econ_GetItemStaticAttributes()` from a key / valur pair array into separate keys / values arrays.
 * `TF2IDB_GetItemEquipRegions()` can be done by extracting the group names from `TF2Econ_GetItemEquipRegionGroupBits` through `TF2Econ_GetEquipRegionGroups`.
 * `TF2IDB_DoRegionsConflict()` can be done by `and`-ing together bits from the appropriate regions from `TF2Econ_GetEquipRegionMask`.
-* `TF2IDB_ListParticles()` has no equivalent
+* `TF2IDB_ListParticles()` can be done with `TF2Econ_GetParticleAttributeList()` and removing the values corresponding to `stamp_spin` and `drg_pipe_smoke`.
 * `TF2IDB_FindItemCustom()` can be done with `TF2Econ_GetItemList()` for items; instead of writing an SQL query you pass in a filter function and use the other available natives to restrict your selection
 * `TF2IDB_ItemHasAttribute()` can be done by calling `TF2Econ_GetItemStaticAttributes()` and checking for the attribute ID in the first block
 * `TF2IDB_UsedByClasses()` can be done by iterating over `TFClassType` and checking the result of `TF2Econ_GetItemSlot()`
