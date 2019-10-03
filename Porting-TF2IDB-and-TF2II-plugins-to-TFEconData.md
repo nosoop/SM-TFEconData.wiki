@@ -1,4 +1,4 @@
-This entry is up-to-date as of ***version 0.14.0*** of the plugin.  Newer versions may have added natives that I forgot to add here.
+This entry is up-to-date as of ***version 0.15.1*** of the plugin.  Newer versions may have added natives that I forgot to add here.
 
 These are the closest available equivalents for both TF2II and TF2IDB.  The following terminology is used:
 
