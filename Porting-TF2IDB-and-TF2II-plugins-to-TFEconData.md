@@ -1,10 +1,14 @@
-This entry is up-to-date as of ***version 0.16.2*** of the plugin.  Newer versions may have added natives that I forgot to add here.
+This entry is up-to-date as of ***version 0.17.1*** of the plugin.  Newer versions may have added natives that I forgot to add here.
 
 These are the closest available equivalents for both TF2II and TF2IDB.  The following terminology is used:
 
 * "maps directly" indicates the function name can be replaced and everything should work as expected provided there are no additional conditions that need to be met (listed in the same bullet point)
 * "can be done" indicates that a similar native exists, so you should be able to get the same functionality with some rewriting
 * "has no equivalent" indicates that TF2 Econ Data isn't capable of that functionality (yet!)
+
+Additionally, [there is now a compatibility shim][econ-compat] whose purpose is to accurately respond to TF2II and TF2IDB native calls while using Econ Data as the data source.
+
+[econ-compat]: https://github.com/nosoop/SM-TFEconDataCompat
 
 ## TF2ItemsInfo to TFEconData
 
@@ -13,13 +17,13 @@ These are the closest available equivalents for both TF2II and TF2IDB.  The foll
 * `TF2II_GetItemName()` maps directly to `TF2Econ_GetItemName()`
 * `TF2II_ItemHasProperty()` can be done with calls to `TF2Econ_GetItemDefinitionString()`
 * `TF2II_GetItemClass()` maps directly to `TF2Econ_GetItemClassName()`
-* `TF2II_GetListedItemSlot()` maps partially to `TF2Econ_GetItemSlot()`, with the following restrictions:
-    * The player class must be specified, and `-1` is the return value for invalid class / slot combinations.
+* `TF2II_GetListedItemSlot()` maps partially to `TF2Econ_GetItemLoadoutSlot()`, with the following restrictions:
+    * The player class must be specified, and `-1` is the return value for invalid class / slot combinations.  Use `TF2Econ_GetItemDefaultLoadoutSlot()` if you only care about the default slot.
     * [See notes about loadout slots.](#notes-about-loadout-slots)
     * `TF2II_GetItemSlot()` maps the `tf_weapon_revolver` item class to primary instead of secondary.
-* `TF2II_GetListedItemSlotName()` can be done with `TF2Econ_GetItemDefinitionString(int defindex, "item_slot", ...)`, or calling `TF2Econ_TranslateLoadoutSlotIndexToName()` on the result of `TF2Econ_GetItemSlot()`
+* `TF2II_GetListedItemSlotName()` can be done with `TF2Econ_GetItemDefinitionString(int defindex, "item_slot", ...)`, or calling `TF2Econ_TranslateLoadoutSlotIndexToName()` on the result of `TF2Econ_GetItem*LoadoutSlot()`
     * `TF2II_GetItemSlotName()` maps `tf_weapon_revolver` entities to `primary` instead of `secondary`.
-* `TF2II_IsItemUsedByClass()` can be done by checking if `TF2Econ_GetItemSlot()` returns -1 for the given player class.
+* `TF2II_IsItemUsedByClass()` can be done by checking if `TF2Econ_GetItemLoadoutSlot()` returns -1 for the given player class.
 * `TF2II_GetItemMinLevel()` and `TF2II_GetItemMaxLevel()` can be done by passing in integer variables by-ref to `TF2Econ_GetItemLevelRange()`
 * `TF2II_GetItemQuality()` maps directly to `TF2Econ_GetItemQuality()`
 * `TF2II_GetItemQualityName()` can be done by calling `TF2Econ_GetQualityName()` on the quality returned from `TF2Econ_GetItemQuality()`.
@@ -57,7 +61,7 @@ These are the closest available equivalents for both TF2II and TF2IDB.  The foll
 * `TF2II_GetAttributeIDByName()` maps directly to `TF2Econ_TranslateAttributeNameToDefinitionIndex()`
 * `TF2II_GetAttributeNameByID()` maps directly to `TF2Econ_GetAttributeName()`
 * `TF2II_FindItems()` can be done with `TF2Econ_GetItemList()` and a user-defined function to filter the results
-* `TF2II_ListAttachableEffects()` and `TF2II_ListEffects()` can be done with `TF2Econ_GetParticleAttributeList()`.  Note that this only seems to exclude non-Unusual cosmetic effects and `other_particles`; no special handling for killstreak glows and weapon effects are available.
+* `TF2II_ListAttachableEffects()` and `TF2II_ListEffects()` can be done with `TF2Econ_GetParticleAttributeList()`.  Note that this only seems to exclude non-Unusual cosmetic effects and `other_particles`; no special handling for killstreak glows and weapon effects are available in Econ Data.
 * `TF2II_GetItemLevelByID()` can be done by calling `GetRandomInt` after getting the level range with `TF2Econ_GetItemLevelRange()`
 * `TF2II_GetQualityColor()` has no equivalent; it is a stock function with hardcoded color values.
 * `TF2II_GetSlotByName()` maps directly to `TF2Econ_TranslateLoadoutSlotNameToIndex()`, though you will need to [see notes about loadout slots](#notes-about-loadout-slots).
@@ -67,20 +71,20 @@ These are the closest available equivalents for both TF2II and TF2IDB.  The foll
 * `TF2IDB_IsValidItemID()` maps directly to `TF2Econ_IsValidItemDefinition()`
 * `TF2IDB_GetItemName()` maps directly to `TF2Econ_GetItemName()`
 * `TF2IDB_GetItemClass()` maps directly to `TF2Econ_GetItemClassName()`
-* `TF2IDB_GetItemSlotName()` can be done with `TF2Econ_GetItemDefinitionString(int defindex, "item_slot", ...)`, or calling `TF2Econ_TranslateLoadoutSlotIndexToName()` on the result of `TF2Econ_GetItemSlot()`; this depends on if you want the class-specific or default class slot
-* `TF2IDB_GetItemSlot()` maps directly to `TF2Econ_GetItemSlot()`, with the following restrictions.
-    * The player class must be specified, and `-1` is the return value for invalid class / slot combinations.
+* `TF2IDB_GetItemSlotName()` can be done with `TF2Econ_GetItemDefinitionString(int defindex, "item_slot", ...)`, or calling `TF2Econ_TranslateLoadoutSlotIndexToName()` on the result of `TF2Econ_GetItem*LoadoutSlot()`; this depends on if you want the class-specific or default class slot
+* `TF2IDB_GetItemSlot()` maps directly to `TF2Econ_GetItem*LoadoutSlot()`, with the following restrictions.
+    * The player class must be specified, and `-1` is the return value for invalid class / slot combinations.  Use `TF2Econ_GetItemDefaultLoadoutSlot()` if you only care about the default slot.
     * [See notes about loadout slots.](#notes-about-loadout-slots)
 * `TF2IDB_GetItemQuality()` maps directly to `TF2Econ_GetItemQuality()`
 * `TF2IDB_GetItemQualityName()` can be done by calling `TF2Econ_GetQualityName()` on the quality returned from `TF2Econ_GetItemQuality()`.
 * `TF2IDB_GetItemLevels()` maps directly to `TF2Econ_GetItemLevelRange()`
 * `TF2IDB_GetItemAttributes()` can be done by translating the output of `TF2Econ_GetItemStaticAttributes()` from a key / valur pair array into separate keys / values arrays.
-* `TF2IDB_GetItemEquipRegions()` can be done by extracting the group names from `TF2Econ_GetItemEquipRegionGroupBits` through `TF2Econ_GetEquipRegionGroups`.
-* `TF2IDB_DoRegionsConflict()` can be done by `and`-ing together bits from the appropriate regions from `TF2Econ_GetEquipRegionMask`.
+* `TF2IDB_GetItemEquipRegions()` can be done by extracting the group names from `TF2Econ_GetItemEquipRegionGroupBits()` through `TF2Econ_GetEquipRegionGroups()`.
+* `TF2IDB_DoRegionsConflict()` can be done by `and`-ing together bits from the appropriate regions from `TF2Econ_GetEquipRegionMask()`.
 * `TF2IDB_ListParticles()` can be done with `TF2Econ_GetParticleAttributeList()` and removing the values corresponding to `stamp_spin` and `drg_pipe_smoke`.
 * `TF2IDB_FindItemCustom()` can be done with `TF2Econ_GetItemList()` for items; instead of writing an SQL query you pass in a filter function and use the other available natives to restrict your selection
 * `TF2IDB_ItemHasAttribute()` can be done by calling `TF2Econ_GetItemStaticAttributes()` and checking for the attribute ID in the first block
-* `TF2IDB_UsedByClasses()` can be done by iterating over `TFClassType` and checking the result of `TF2Econ_GetItemSlot()`
+* `TF2IDB_UsedByClasses()` can be done by iterating over `TFClassType` and checking the result of `TF2Econ_GetItemLoadoutSlot()`
 * `TF2IDB_IsValidAttributeID()` maps directly to `TF2Econ_IsValidAttributeDefinition()`
 * `TF2IDB_GetAttributeName()` maps directly to `TF2Econ_GetAttributeName()`
 * `TF2IDB_GetAttributeClass()` maps directly to `TF2Econ_GetAttributeClassName()`
@@ -93,11 +97,11 @@ These are the closest available equivalents for both TF2II and TF2IDB.  The foll
 * `TF2IDB_GetAttributeProperties()` can be done by parsing out the appropriate data.
 * `TF2IDB_GetQualityName()` maps directly to `TF2Econ_GetQualityName()`
 * `TF2IDB_GetQualityByName()` maps directly to `TF2Econ_TranslateQualityNameToValue()`
-* `TF2IDB_CustomQuery()` has no equivalent; determine your use case and use alternative natives
+* `TF2IDB_CustomQuery()` has no equivalent; determine your use case and use alternative natives.
 
 ## Notes about loadout slots
 
-* The results of `TF2IDB_GetItemSlot()` and `TF2II_GetItemSlot()` are *not equivalent* to the result of `TF2Econ_GetItemSlot()`.  The former matches what the weapon shows up as in `GetPlayerWeaponSlot()` (which I will refer to as "weapon slots"), while the latter uses the TF2-specific slot indices (which are called "loadout slots" internally).  You'll have to do some additional work if you're working with weapon slots:
+* The results of `TF2IDB_GetItemSlot()` and `TF2II_GetItemSlot()` are *not equivalent* to the result of `TF2Econ_GetItemLoadoutSlot()`.  The former matches what the weapon shows up as in `GetPlayerWeaponSlot()` (which I will refer to as "weapon slots"), while the latter uses the TF2-specific slot indices (which are called "loadout slots" internally).  You'll have to do some additional work if you're working with weapon slots:
     * Use `TF2_GetPlayerLoadoutSlot` from the [TF2 Wearables API][] instead of `GetPlayerWeaponSlot()`.
     * Use `TF2Econ_TranslateLoadoutSlotIndexToName()` and `TF2Econ_TranslateLoadoutSlotNameToIndex()` and [maintain your own internal mapping][get_slot_by_name] of the slots.
 
