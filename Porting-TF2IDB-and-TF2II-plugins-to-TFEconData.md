@@ -98,6 +98,8 @@ Additionally, [there is now a compatibility shim][econ-compat] whose purpose is 
 * `TF2IDB_GetQualityName()` maps directly to `TF2Econ_GetQualityName()`
 * `TF2IDB_GetQualityByName()` maps directly to `TF2Econ_TranslateQualityNameToValue()`
 * `TF2IDB_CustomQuery()` has no equivalent; determine your use case and use alternative natives.
+    * For getting a list of items, use `TF2Econ_GetItemList()`.
+    * You may also want to use [the compatibility shim][econ-compat], which attempts to generate a compatible SQLite database and subsequently supports arbitrary queries.
 
 ## Notes about loadout slots
 
