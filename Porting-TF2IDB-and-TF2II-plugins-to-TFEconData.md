@@ -103,7 +103,11 @@ Additionally, [there is now a compatibility shim][econ-compat] whose purpose is 
 
 ## Notes about loadout slots
 
-The results of `TF2IDB_GetItemSlot()` and `TF2II_GetItemSlot()` are *not equivalent* to the result of `TF2Econ_GetItemLoadoutSlot()`.  The former matches what the weapon shows up as in `GetPlayerWeaponSlot()` (which I will refer to as "weapon slots"), while the latter uses the TF2-specific slot indices (which are called "loadout slots" internally).  You'll have to do some additional work if you're working with weapon slots:
+The results of `TF2IDB_GetItemSlot()` and `TF2II_GetItemSlot()` are *not equivalent* to the result of `TF2Econ_GetItemLoadoutSlot()`.
+
+The former matches what the weapon shows up as in `GetPlayerWeaponSlot()` (which I will refer to as "weapon slots"); this is used to switch weapons during gameplay.  The latter uses the TF2-specific slot indices (which are called "loadout slots" internally); this is used in the player inventory system.
+
+You'll have to do one of the following if you're porting a plugin that used `TF2IDB_GetItemSlot()` / `TF2II_GetItemSlot()` along with `GetPlayerWeaponSlot()`:
 
 * Use `TF2Util_GetPlayerLoadoutEntity()` from [TF2 Utils][] instead of `GetPlayerWeaponSlot()`.  This will require you to consistently use loadout slots.
     * This does not work if the item is normally incompatible with the class (such as Randomizer).
