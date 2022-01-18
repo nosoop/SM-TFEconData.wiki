@@ -103,10 +103,16 @@ Additionally, [there is now a compatibility shim][econ-compat] whose purpose is 
 
 ## Notes about loadout slots
 
-* The results of `TF2IDB_GetItemSlot()` and `TF2II_GetItemSlot()` are *not equivalent* to the result of `TF2Econ_GetItemLoadoutSlot()`.  The former matches what the weapon shows up as in `GetPlayerWeaponSlot()` (which I will refer to as "weapon slots"), while the latter uses the TF2-specific slot indices (which are called "loadout slots" internally).  You'll have to do some additional work if you're working with weapon slots:
-    * Use `TF2_GetPlayerLoadoutSlot` from the [TF2 Wearables API][] instead of `GetPlayerWeaponSlot()`.
-    * Use `TF2Econ_TranslateLoadoutSlotIndexToName()` and `TF2Econ_TranslateLoadoutSlotNameToIndex()` and [maintain your own internal mapping][get_slot_by_name] of the slots.
+The results of `TF2IDB_GetItemSlot()` and `TF2II_GetItemSlot()` are *not equivalent* to the result of `TF2Econ_GetItemLoadoutSlot()`.  The former matches what the weapon shows up as in `GetPlayerWeaponSlot()` (which I will refer to as "weapon slots"), while the latter uses the TF2-specific slot indices (which are called "loadout slots" internally).  You'll have to do some additional work if you're working with weapon slots:
+
+* Use `TF2Util_GetPlayerLoadoutEntity()` from [TF2 Utils][] instead of `GetPlayerWeaponSlot()`.  This will require you to consistently use loadout slots.
+    * This does not work if the item is normally incompatible with the class (such as Randomizer).
+    * This was previously `TF2_GetPlayerLoadoutSlot()` from the [TF2 Wearables API][], but TF2 Utils is a more complete package of functions.
+* Use `TF2Util_GetWeaponSlot()` from [TF2 Utils][] to consistently use weapon slots.
+    * This requires an actual spawned entity, and it only works for weapons; it cannot be used for wearables that can be equipped in weapon loadout slots such shields or boots.
+* Use `TF2Econ_TranslateLoadoutSlotIndexToName()` and `TF2Econ_TranslateLoadoutSlotNameToIndex()` and [maintain your own internal mapping][get_slot_by_name] of the slots.
 
 [TF2Attributes]: https://github.com/FlaminSarge/tf2attributes
 [TF2 Wearables API]: https://github.com/nosoop/sourcemod-tf2wearables
+[TF2 Utils]: https://github.com/nosoop/SM-TFUtils
 [get_slot_by_name]: https://github.com/chauffer/tf2itemsinfo/blob/5db9765ea8cb6c6c32276b08fdb2d8c13385b067/scripting/include/tf2itemsinfo.inc#L743-L770
